@@ -1,0 +1,27 @@
+name: ci-dryrun
+
+on:
+  push:
+    branches: [ci-dryrun]
+  workflow_dispatch: {}
+
+jobs:
+  check-login:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq zip libglib2.0-bin
+
+      - name: Build zip (no upload)
+        run: |
+          set -e
+          make release
+          unzip -l 'paperwm@github.com.sunnyyangyangyang.zip' | head -5
+
+      - name: Verify extensions.gnome.org login (dry-run, no upload)
+        env:
+          EXT_USERNAME: ${{ secrets.EXT_USERNAME }}
+          EXT_PASSWORD: ${{ secrets.EXT_PASSWORD }}
+        run: python3 scripts/check-login.py
