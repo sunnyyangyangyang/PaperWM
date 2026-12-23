@@ -1,9 +1,9 @@
 {
-  "uuid": "paperwm@paperwm.github.com",
+  "uuid": "paperwm@github.com.sunnyyangyangyang",
   "name": "PaperWM",
-  "description": "Tiling window manager with a twist",
+  "description": "Tiling window manager with a twist\nthanks: https://github.com/paperwm/PaperWM\ngnome 51 rescue upload with upstream PR #1236 (EGO review fixes): https://github.com/paperwm/PaperWM/pull/1236",
   "url": "https://github.com/paperwm/PaperWM",
   "settings-schema": "org.gnome.shell.extensions.paperwm",
   "shell-version": [ "45", "46", "47", "48", "49", "50", "51" ],
-  "version-name": "51.0.0"
+  "version-name": "51.0.1"
 }
