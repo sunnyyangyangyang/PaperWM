@@ -1,0 +1,44 @@
+name: build-and-publish
+
+on:
+  push:
+    branches: [new-ext]
+    tags: ['v*']
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq zip libglib2.0-bin
+
+      - name: Package zip
+        run: |
+          set -e
+          make release
+          unzip -l 'paperwm@github.com.sunnyyangyangyang.zip'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extension-package
+          path: paperwm@github.com.sunnyyangyangyang.zip
+
+  publish:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: extension-package
+
+      - name: Upload to extensions.gnome.org
+        env:
+          EXT_USERNAME: ${{ secrets.EXT_USERNAME }}
+          EXT_PASSWORD: ${{ secrets.EXT_PASSWORD }}
+        run: python3 scripts/upload.py 'paperwm@github.com.sunnyyangyangyang.zip'
